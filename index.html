@@ -1,0 +1,703 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ETERNAL 2027 | A Universe of Dreams</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ background:#050510;
+ color:white;
+ font-family:Georgia,serif;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+
+#universe{
+ position:fixed;
+ inset:0;
+ z-index:0;
+ pointer-events:none;
+}
+
+.bg{
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ background:
+ radial-gradient(ellipse at 50% 30%,#43205f 0%,transparent 55%),
+ radial-gradient(ellipse at 0% 100%,#142c50,transparent 45%),
+ linear-gradient(135deg,#050510,#111027,#090817);
+ animation:backgroundMove 12s infinite alternate;
+}
+
+@keyframes backgroundMove{
+ to{filter:hue-rotate(18deg) brightness(1.2)}
+}
+
+.container{
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:25px 15px;
+ position:relative;
+ z-index:2;
+}
+
+.card{
+ max-width:720px;
+ width:100%;
+ padding:45px 25px;
+ text-align:center;
+ border:1px solid #c6a15e;
+ border-radius:25px;
+ background:rgba(10,10,28,.83);
+ backdrop-filter:blur(15px);
+ box-shadow:0 0 70px #d1a34a22;
+ animation:entrance 1.5s ease;
+}
+
+@keyframes entrance{
+ from{opacity:0;transform:translateY(50px) scale(.9)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.top{
+ font:11px Arial;
+ letter-spacing:7px;
+ color:#f0d08b;
+}
+
+h1{
+ font-size:clamp(40px,9vw,80px);
+ margin-top:30px;
+ line-height:1.15;
+ background:linear-gradient(120deg,#fff4ce,#d9a94f,#fff);
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+ animation:goldGlow 3s infinite alternate;
+}
+
+@keyframes goldGlow{
+ to{filter:drop-shadow(0 0 22px #e8bd68)}
+}
+
+.year{
+ font-size:clamp(90px,20vw,145px);
+ font-weight:bold;
+ letter-spacing:10px;
+ background:linear-gradient(180deg,#fff4ce,#dca84b,#fff1b9);
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+ text-shadow:0 0 30px #dba64a55;
+ animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+ 50%{transform:translateY(-12px)}
+}
+
+.subtitle{
+ font:11px Arial;
+ letter-spacing:4px;
+ color:#d0b5ed;
+ margin-top:10px;
+}
+
+.line{
+ width:75%;
+ height:1px;
+ margin:30px auto;
+ background:linear-gradient(90deg,transparent,#edca7c,transparent);
+}
+
+.intro{
+ font:14px/2 Arial;
+ color:#ded9eb;
+}
+
+input{
+ width:90%;
+ max-width:380px;
+ padding:16px;
+ border-radius:35px;
+ border:1px solid #d1ad6c;
+ background:#15152b;
+ color:white;
+ text-align:center;
+ font-size:15px;
+ outline:none;
+ margin:25px 0 12px;
+}
+
+button{
+ padding:14px 24px;
+ border-radius:35px;
+ border:1px solid #f4d99b;
+ background:linear-gradient(120deg,#b17a32,#f5dfa1);
+ color:#17101d;
+ font-weight:bold;
+ cursor:pointer;
+ margin:9px 5px;
+ transition:.4s;
+}
+
+button:hover{
+ transform:translateY(-5px) scale(1.04);
+ box-shadow:0 0 30px #e8c27688;
+}
+
+#letter{
+ display:none;
+ animation:reveal 2s ease;
+}
+
+@keyframes reveal{
+ from{opacity:0;transform:translateY(40px);filter:blur(5px)}
+ to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+
+#letter h2{
+ color:#f2d18a;
+ font-size:clamp(24px,5vw,34px);
+ margin:25px 0;
+}
+
+.message{
+ font:14px/2.15 Arial;
+ color:#e5deef;
+}
+
+.quote{
+ font-size:20px;
+ font-style:italic;
+ line-height:1.8;
+ color:#f0cc7c;
+ margin:30px 0;
+}
+
+.heart{
+ font-size:36px;
+ margin:20px;
+ animation:heartbeat 1.4s infinite;
+}
+
+@keyframes heartbeat{
+ 50%{transform:scale(1.35)}
+}
+
+.signature{
+ border-top:1px solid #b9985d;
+ margin-top:35px;
+ padding-top:30px;
+ animation:signature 3s ease;
+}
+
+@keyframes signature{
+ from{opacity:0;letter-spacing:12px}
+ to{opacity:1;letter-spacing:2px}
+}
+
+.signature h3{
+ color:#f0d08b;
+ font-size:27px;
+ letter-spacing:5px;
+ margin-top:15px;
+}
+
+.signature p{
+ font:10px Arial;
+ color:#c1a9df;
+ letter-spacing:4px;
+ margin-top:12px;
+}
+
+.consent{
+ font:12px/1.8 Arial;
+ color:#c7c0d5;
+ max-width:390px;
+ margin:15px auto;
+}
+
+.consent input{
+ width:auto;
+ margin:0 6px 0 0;
+}
+
+.footer{
+ margin-top:35px;
+ font:10px Arial;
+ letter-spacing:4px;
+ color:#aa9bbd;
+}
+
+#musicStatus{
+ font:11px Arial;
+ color:#e9cd91;
+ margin-top:12px;
+}
+
+.floating{
+ position:fixed;
+ z-index:1;
+ pointer-events:none;
+ animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+ 0%{transform:translateY(0) rotate(0);opacity:0}
+ 15%{opacity:1}
+ 100%{transform:translateY(-110vh) rotate(300deg);opacity:0}
+}
+
+@media(max-width:480px){
+ .card{padding:35px 15px}
+ .top{letter-spacing:4px}
+ .message{font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<canvas id="universe"></canvas>
+
+<div class="container">
+<div class="card">
+
+<div class="top">✦ A LITTLE MAGIC FOR YOUR LIFE ✦</div>
+
+<h1>HAPPY NEW<br>YEAR</h1>
+
+<div class="year">2027</div>
+
+<div class="subtitle">
+NEW DREAMS • NEW HOPES • NEW BEGINNINGS
+</div>
+
+<div class="line"></div>
+
+<div id="welcome">
+
+<p class="intro">
+Life is made of little moments,<br>
+beautiful memories and unexpected blessings.
+
+<br><br>
+
+This New Year, I have created something special<br>
+just to bring a smile to your face.
+
+<br><br>
+
+Your little journey of magic begins here. ✨
+</p>
+
+<input id="visitorName"
+placeholder="What should I call you?">
+
+<br>
+
+<button onclick="openSurprise()">
+✦ OPEN YOUR MAGICAL SURPRISE ✦
+</button>
+
+</div>
+
+<div id="letter">
+
+<h2>Dear <span id="person"></span>, ❤️</h2>
+
+<div class="message">
+
+As the stars light up the night sky,<br>
+may your life shine with endless possibilities.
+
+<br><br>
+
+A new year is a beautiful reminder<br>
+that life always gives us another chance<br>
+to begin again, dream again and grow again.
+
+<br><br>
+
+May you find courage when things get difficult,<br>
+strength when life tests your patience,<br>
+and hope even on the days when the road feels long.
+
+<br><br>
+
+May your home be filled with laughter,<br>
+your heart with peace,<br>
+your friendships with honesty,<br>
+and your days with countless reasons to smile.
+
+</div>
+
+<div class="quote">
+"May the coming year be kinder,<br>
+your dreams be bigger,<br>
+your worries be smaller,<br>
+and your happiness be endless."
+</div>
+
+<div class="message">
+
+Remember, you don't have to have everything<br>
+figured out to make a beautiful beginning.
+
+<br><br>
+
+Take small steps, celebrate little victories,<br>
+believe in your journey and never underestimate<br>
+the power of a positive heart.
+
+<br><br>
+
+May 2027 surprise you with opportunities<br>
+you never imagined and memories<br>
+you will cherish forever.
+
+</div>
+
+<div class="heart">💖</div>
+
+<h2>YOUR BEST CHAPTER IS YET TO COME!</h2>
+
+<div class="line"></div>
+
+<div class="quote">
+"365 new days.<br>
+365 new opportunities.<br>
+One beautiful life.<br>
+Make every moment count."
+</div>
+
+<div class="message">
+Wishing you success without stress,<br>
+love without conditions,<br>
+friendship without limits,<br>
+and happiness without an ending.
+<br><br>
+May you always have a reason to smile! ❤️
+</div>
+
+<div class="line"></div>
+
+<h2>HAPPY NEW YEAR 2027! 🎆</h2>
+
+<p class="message">
+With lots of positive energy,<br>
+warm wishes and a little digital magic...
+</p>
+
+<div class="signature">
+
+<div class="top">A GREETING CREATED BY</div>
+
+<h3>SOFTWARE DEVELOPER</h3>
+<h3>SM</h3>
+
+<p>CREATING DREAMS • BUILDING THE FUTURE</p>
+
+</div>
+
+<br>
+
+<button onclick="sendVisitorName()">
+💌 SEND MY NAME TO SM
+</button>
+
+<button onclick="shareWish()">
+📲 SHARE THIS HAPPINESS
+</button>
+
+<p class="consent">
+<input type="checkbox" id="consent">
+I agree to share my name with SM through WhatsApp.
+</p>
+
+<button onclick="location.reload()">
+↻ EXPERIENCE THE MAGIC AGAIN
+</button>
+
+<div id="musicStatus"></div>
+
+</div>
+
+<div class="footer">
+ETERNAL 2027 • A UNIVERSE OF NEW DREAMS
+</div>
+
+</div>
+</div>
+
+<script>
+
+// ADD YOUR WHATSAPP NUMBER HERE
+const YOUR_WHATSAPP = "91YOURNUMBER";
+
+// OPEN THE LETTER
+
+function openSurprise(){
+
+let name=document.getElementById("visitorName").value.trim();
+
+if(!name){
+ alert("Please enter your name to unlock the surprise!");
+ return;
+}
+
+document.getElementById("person").textContent=name;
+
+document.getElementById("welcome").style.display="none";
+document.getElementById("letter").style.display="block";
+
+fireworkShow();
+confetti();
+}
+
+// SHARE VISITOR NAME WITH CONSENT
+
+function sendVisitorName(){
+
+let name=document.getElementById("visitorName").value.trim();
+
+if(!document.getElementById("consent").checked){
+ alert("Please agree before sharing your name.");
+ return;
+}
+
+if(YOUR_WHATSAPP==="91YOURNUMBER"){
+ alert("Please configure the WhatsApp number in the code.");
+ return;
+}
+
+let msg=`Hello SM! ❤️
+
+I visited your ETERNAL 2027 website.
+
+My name is: ${name}
+
+Thank you for this beautiful New Year surprise!
+
+Happy New Year 2027! ✨`;
+
+window.open(
+"https://wa.me/"+YOUR_WHATSAPP+
+"?text="+encodeURIComponent(msg),
+"_blank"
+);
+}
+
+// SHARE GREETING
+
+function shareWish(){
+
+let name=document.getElementById("visitorName").value.trim();
+
+let msg=`✨ ETERNAL 2027 ✨
+
+Dear ${name},
+
+May your life shine with endless possibilities.
+
+May your home be filled with laughter,
+your heart with peace,
+and your days with countless reasons to smile.
+
+Your best chapter is yet to come!
+
+Happy New Year 2027! ❤️
+
+Created by SOFTWARE DEVELOPER SM`;
+
+window.open(
+"https://wa.me/?text="+encodeURIComponent(msg),
+"_blank"
+);
+}
+
+// FLOATING HEARTS AND SPARKLES
+
+function floatingMagic(){
+
+const symbols=["✨","💖","⭐","✦","🦋"];
+
+let el=document.createElement("div");
+
+el.className="floating";
+el.innerHTML=symbols[Math.floor(Math.random()*symbols.length)];
+
+el.style.left=Math.random()*100+"vw";
+el.style.bottom="-30px";
+el.style.fontSize=(15+Math.random()*20)+"px";
+el.style.animationDuration=(5+Math.random()*6)+"s";
+
+document.body.appendChild(el);
+
+setTimeout(()=>el.remove(),12000);
+}
+
+setInterval(floatingMagic,650);
+
+// CANVAS FIREWORKS
+
+const canvas=document.getElementById("universe");
+const ctx=canvas.getContext("2d");
+
+let particles=[];
+let stars=[];
+
+function resize(){
+
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+stars=Array.from({length:160},()=>({
+ x:Math.random()*canvas.width,
+ y:Math.random()*canvas.height,
+ size:Math.random()*1.8,
+ alpha:Math.random()*1
+}));
+
+}
+
+resize();
+window.addEventListener("resize",resize);
+
+function burst(x,y){
+
+for(let i=0;i<100;i++){
+
+let angle=Math.random()*Math.PI*2;
+let speed=Math.random()*6+1;
+
+particles.push({
+ x,y,
+ vx:Math.cos(angle)*speed,
+ vy:Math.sin(angle)*speed,
+ life:100,
+ color:["#f6d78d","#ffffff",
+ "#d6a6ff","#ffb7d5","#8ee8ff"][
+ Math.floor(Math.random()*5)]
+});
+
+}
+}
+
+function fireworkShow(){
+
+for(let i=0;i<22;i++){
+
+setTimeout(()=>{
+
+burst(
+Math.random()*canvas.width,
+Math.random()*canvas.height*.65
+);
+
+},i*250);
+
+}
+
+}
+
+function confetti(){
+
+for(let i=0;i<100;i++){
+
+let el=document.createElement("div");
+
+el.className="floating";
+el.innerHTML=["✦","✨","🎉","⭐"][Math.floor(Math.random()*4)];
+
+el.style.left=Math.random()*100+"vw";
+el.style.bottom="-30px";
+el.style.animationDuration=(3+Math.random()*5)+"s";
+
+document.body.appendChild(el);
+
+setTimeout(()=>el.remove(),9000);
+
+}
+
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+// Twinkling stars
+
+stars.forEach(s=>{
+
+s.alpha+=.035;
+
+ctx.globalAlpha=.2+Math.abs(Math.sin(s.alpha))*.8;
+ctx.fillStyle="#ffffff";
+
+ctx.beginPath();
+ctx.arc(s.x,s.y,s.size,0,Math.PI*2);
+ctx.fill();
+
+});
+
+// Fireworks particles
+
+particles.forEach((p,i)=>{
+
+p.x+=p.vx;
+p.y+=p.vy;
+p.vy+=.035;
+p.vx*=.99;
+p.life--;
+
+ctx.globalAlpha=p.life/100;
+ctx.fillStyle=p.color;
+
+ctx.beginPath();
+ctx.arc(p.x,p.y,2.2,0,Math.PI*2);
+ctx.fill();
+
+if(p.life<=0){
+ particles.splice(i,1);
+}
+
+});
+
+ctx.globalAlpha=1;
+
+requestAnimationFrame(animate);
+
+}
+
+animate();
+
+// CONTINUOUS FIREWORKS
+
+setInterval(()=>{
+
+if(document.getElementById("letter").style.display==="block"){
+
+burst(
+Math.random()*canvas.width,
+Math.random()*canvas.height*.6
+);
+
+}
+
+},1800);
+
+</script>
+
+</body>
+</html>
